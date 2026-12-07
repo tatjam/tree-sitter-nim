@@ -719,13 +719,29 @@ module.exports = grammar({
     _variant_declaration_body: $ =>
       prec.right(
         seq(
-          $.variant_discriminator_declaration,
-          optional(":"),
-          repeat(
-            field("alternative", alias($._of_declaration_branch, $.of_branch))
-          ),
-          optional($._inhibit_keyword_termination),
+          // A missing discriminator introduces a sum type.
           optional(
+            choice(
+              seq($.variant_discriminator_declaration, optional(":")),
+              ":"
+            )
+          ),
+          choice(
+            seq(
+              repeat1(
+                field(
+                  "alternative",
+                  alias($._of_declaration_branch, $.of_branch)
+                )
+              ),
+              optional($._inhibit_keyword_termination),
+              optional(
+                field(
+                  "alternative",
+                  alias($._else_declaration_branch, $.else_branch)
+                )
+              )
+            ),
             field(
               "alternative",
               alias($._else_declaration_branch, $.else_branch)

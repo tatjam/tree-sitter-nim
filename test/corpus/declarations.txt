@@ -1248,3 +1248,197 @@ type
             (identifier)
             (interpreted_string_literal
               (string_content))))))))
+
+================================================================================
+Sum type declarations
+================================================================================
+
+type
+  Node = ref object
+    case
+    of IntLit: intVal: int
+    of AddOp, SubOp:
+      leftOp, rightOp: Node
+    of None: discard
+
+  Opt[T] = object
+    case
+    of None: discard
+    of Some: val: T
+
+  Shape = object
+    x, y: float
+    case
+    of Circle: radius: float
+    of Rect: w, h: float
+
+proc eval(n: Node): int =
+  case n
+  of IntLit(v): v
+  of AddOp(a, b): eval(a) + eval(b)
+  of {AddOp, SubOp}(a, b): a.val
+  of None: 0
+  else: 0
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_section
+    (type_declaration
+      (type_symbol_declaration
+        (identifier))
+      (ref_type
+        (object_declaration
+          (field_declaration_list
+            (variant_declaration
+              (of_branch
+                (expression_list
+                  (identifier))
+                (field_declaration_list
+                  (field_declaration
+                    (symbol_declaration_list
+                      (symbol_declaration
+                        (identifier)))
+                    (type_expression
+                      (identifier)))))
+              (of_branch
+                (expression_list
+                  (identifier)
+                  (identifier))
+                (field_declaration_list
+                  (field_declaration
+                    (symbol_declaration_list
+                      (symbol_declaration
+                        (identifier))
+                      (symbol_declaration
+                        (identifier)))
+                    (type_expression
+                      (identifier)))))
+              (of_branch
+                (expression_list
+                  (identifier))
+                (field_declaration_list
+                  (discard_statement))))))))
+    (type_declaration
+      (type_symbol_declaration
+        (identifier)
+        (generic_parameter_list
+          (parameter_declaration
+            (symbol_declaration_list
+              (symbol_declaration
+                (identifier))))))
+      (object_declaration
+        (field_declaration_list
+          (variant_declaration
+            (of_branch
+              (expression_list
+                (identifier))
+              (field_declaration_list
+                (discard_statement)))
+            (of_branch
+              (expression_list
+                (identifier))
+              (field_declaration_list
+                (field_declaration
+                  (symbol_declaration_list
+                    (symbol_declaration
+                      (identifier)))
+                  (type_expression
+                    (identifier)))))))))
+    (type_declaration
+      (type_symbol_declaration
+        (identifier))
+      (object_declaration
+        (field_declaration_list
+          (field_declaration
+            (symbol_declaration_list
+              (symbol_declaration
+                (identifier))
+              (symbol_declaration
+                (identifier)))
+            (type_expression
+              (identifier)))
+          (variant_declaration
+            (of_branch
+              (expression_list
+                (identifier))
+              (field_declaration_list
+                (field_declaration
+                  (symbol_declaration_list
+                    (symbol_declaration
+                      (identifier)))
+                  (type_expression
+                    (identifier)))))
+            (of_branch
+              (expression_list
+                (identifier))
+              (field_declaration_list
+                (field_declaration
+                  (symbol_declaration_list
+                    (symbol_declaration
+                      (identifier))
+                    (symbol_declaration
+                      (identifier)))
+                  (type_expression
+                    (identifier))))))))))
+  (proc_declaration
+    (identifier)
+    (parameter_declaration_list
+      (parameter_declaration
+        (symbol_declaration_list
+          (symbol_declaration
+            (identifier)))
+        (type_expression
+          (identifier))))
+    (type_expression
+      (identifier))
+    (statement_list
+      (case
+        (identifier)
+        (of_branch
+          (expression_list
+            (call
+              (identifier)
+              (argument_list
+                (identifier))))
+          (statement_list
+            (identifier)))
+        (of_branch
+          (expression_list
+            (call
+              (identifier)
+              (argument_list
+                (identifier)
+                (identifier))))
+          (statement_list
+            (infix_expression
+              (call
+                (identifier)
+                (argument_list
+                  (identifier)))
+              (operator)
+              (call
+                (identifier)
+                (argument_list
+                  (identifier))))))
+        (of_branch
+          (expression_list
+            (call
+              (curly_construction
+                (identifier)
+                (identifier))
+              (argument_list
+                (identifier)
+                (identifier))))
+          (statement_list
+            (dot_expression
+              (identifier)
+              (identifier))))
+        (of_branch
+          (expression_list
+            (identifier))
+          (statement_list
+            (integer_literal)))
+        (else_branch
+          (statement_list
+            (integer_literal)))))))

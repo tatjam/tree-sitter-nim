@@ -11182,7 +11182,7 @@
     "fields": {
       "alternative": {
         "multiple": true,
-        "required": false,
+        "required": true,
         "types": [
           {
             "type": "else_branch",
@@ -11197,7 +11197,7 @@
     },
     "children": {
       "multiple": false,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "variant_discriminator_declaration",
